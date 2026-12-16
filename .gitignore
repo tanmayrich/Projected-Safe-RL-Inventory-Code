@@ -1,0 +1,40 @@
+
+# Python-generated files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Failed experiments
+*FAILED_UNSCALED*/
+
+# Generated publication exports (archived data are retained)
+outputs/publication_results/
+outputs/nominal_evaluation/per_method_seed/
+outputs/ood_evaluation/per_method_seed/
+outputs/ood_evaluation/figures/
