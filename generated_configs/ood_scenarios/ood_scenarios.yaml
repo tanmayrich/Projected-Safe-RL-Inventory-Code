@@ -1,0 +1,24 @@
+n_eval_episodes: 20
+scenarios:
+  High demand mean:
+    env_overrides:
+      demand:
+        regimes:
+        - mean: 54.0
+          std: 8.0
+        - mean: 84.0
+          std: 14.0
+        - mean: 114.0
+          std: 18.0
+  Long lead time:
+    env_overrides:
+      lead_time_min: 3
+      lead_time_max: 7
+  Tight capacity + long lead:
+    env_overrides:
+      capacity:
+      - 280.0
+      - 440.0
+      - 600.0
+      lead_time_min: 3
+      lead_time_max: 7

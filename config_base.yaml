@@ -1,0 +1,67 @@
+seed: 123
+experiment_name: "base_inventory_control"
+
+env:
+  num_echelons: 3
+  episode_length: 200
+  max_order: 300.0
+  capacity: [500.0, 800.0, 1000.0]
+  holding_cost: [0.2, 0.15, 0.1]
+  ordering_cost: [0.08, 0.06, 0.04]
+  backlog_cost: [2.5, 1.5, 1.0]
+  lead_time_min: 1
+  lead_time_max: 3
+  history_len: 16
+  pipeline_len: 5
+  initial_inventory: [150.0, 250.0, 300.0]
+  enable_action_projection: true
+  demand:
+    type: regime_switching
+    regimes:
+      - {mean: 35.0, std: 6.0}
+      - {mean: 55.0, std: 10.0}
+      - {mean: 75.0, std: 14.0}
+    switch_prob: 0.04
+  safety:
+    service_level_target: 0.95
+    service_penalty_init: 5.0
+    service_penalty_lr: 0.05
+    capacity_penalty: 100.0
+
+model:
+  actor_hidden: 128
+  critic_hidden: 128
+  use_transformer: false
+  transformer_d_model: 64
+  transformer_nhead: 4
+  transformer_layers: 2
+  gnn_hidden: 64
+
+train:
+  total_updates: 80
+  rollout_steps: 2048
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  train_epochs: 10
+  minibatch_size: 256
+  entropy_coef: 0.001
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  device: cpu
+  save_every: 20
+
+eval:
+  episodes: 50
+
+baselines:
+  order_up_to_targets: [80, 120, 160]
+  cover_periods: [2.0, 2.5, 3.0]
+  safety_stock: [20.0, 30.0, 40.0]
+  demand_smoothing_alpha: 0.30
+  init_forecast: 10.0
+
+service_level_target: 0.95
+enable_detailed_eval: true

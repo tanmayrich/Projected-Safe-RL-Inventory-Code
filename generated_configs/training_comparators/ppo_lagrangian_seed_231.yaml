@@ -1,0 +1,120 @@
+seed: 231
+experiment_name: ppo_lagrangian_seed_231
+env:
+  num_echelons: 3
+  episode_length: 200
+  max_order: 300.0
+  capacity:
+  - 350.0
+  - 550.0
+  - 750.0
+  initial_inventory:
+  - 80.0
+  - 130.0
+  - 180.0
+  holding_cost:
+  - 0.2
+  - 0.15
+  - 0.1
+  backlog_cost:
+  - 2.5
+  - 1.5
+  - 1.0
+  ordering_cost:
+  - 0.08
+  - 0.06
+  - 0.04
+  lead_time_min: 2
+  lead_time_max: 5
+  history_len: 16
+  pipeline_len: 6
+  enable_action_projection: false
+  enable_detailed_eval: true
+  smoothness:
+    penalty: 0.05
+    type: l1
+  demand:
+    type: regime_switching
+    regimes:
+    - mean: 45.0
+      std: 8.0
+    - mean: 70.0
+      std: 14.0
+    - mean: 95.0
+      std: 18.0
+    switch_prob: 0.08
+  safety:
+    service_level_target: 0.95
+    service_penalty_init: 5.0
+    service_penalty_lr: 0.05
+    capacity_penalty: 100.0
+model:
+  actor_hidden: 128
+  critic_hidden: 128
+  use_transformer: false
+  transformer_d_model: 64
+  transformer_nhead: 4
+  transformer_layers: 2
+  gnn_hidden: 64
+train:
+  total_updates: 100
+  rollout_steps: 2048
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  train_epochs: 10
+  minibatch_size: 256
+  entropy_coef: 0.001
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  device: cpu
+  save_every: 20
+eval:
+  episodes: 50
+evaluation:
+  episodes: 50
+baselines:
+  order_up_to_targets:
+  - 70
+  - 110
+  - 150
+  cover_periods:
+  - 2.0
+  - 2.5
+  - 3.0
+  safety_stock:
+  - 15.0
+  - 25.0
+  - 35.0
+  demand_smoothing_alpha: 0.3
+  init_forecast: 12.0
+  ss_s_levels:
+  - 140
+  - 220
+  - 300
+  ss_S_levels:
+  - 297.5
+  - 467.5
+  - 637.5
+ss_tuning:
+  s_fracs:
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  gap_fracs:
+  - 0.15
+  - 0.25
+  - 0.35
+  - 0.45
+lagrangian:
+  constraint_metric: attempted_capacity_excess_units_step
+  constraint_scale: 1650.0
+  constraint_limit: 0.0
+  dual_lr: 0.05
+  lambda_init: 1.0
+  lambda_max: 1000.0
+  cost_value_coef: 0.5
+  cost_critic_lr: 0.001
